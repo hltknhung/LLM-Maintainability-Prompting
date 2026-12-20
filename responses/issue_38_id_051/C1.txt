@@ -1,0 +1,19 @@
+class FormatterInitializationException extends RuntimeException {
+    public FormatterInitializationException(String message, Throwable cause) {
+        super(message, cause);
+    }
+
+    public FormatterInitializationException(Throwable cause) {
+        super(cause);
+    }
+}
+
+private ObjectFormatter initFormatter(Class<? extends ObjectFormatter> formatterClazz, String[] params) {
+    try {
+        ObjectFormatter objectFormatter = formatterClazz.getDeclaredConstructor().newInstance();
+        objectFormatter.initParam(params);
+        return objectFormatter;
+    } catch (ReflectiveOperationException e) {
+        throw new FormatterInitializationException("Failed to instantiate formatter: " + formatterClazz.getName(), e);
+    }
+}

@@ -1,0 +1,54 @@
+class JavadocWriter {
+    private boolean continuingListItemOfInnermostList;
+    private final Counter continuingListItemCount = new Counter();
+    private final Counter continuingListCount = new Counter();
+    private final Counter postWriteModifiedContinuingListCount = new Counter();
+    private boolean wroteAnythingSignificant;
+    private boolean continuingFooterTag;
+
+    void writeFooterJavadocTagStart(Token token) {
+        // Close any unclosed lists (e.g., <li> without <ul>).
+        // Note: Generation of closing tags such as </ul>, </pre>, </table> is pending implementation.
+        continuingListItemOfInnermostList = false;
+        continuingListItemCount.reset();
+        continuingListCount.reset();
+        // Resetting post‑write list count to manage blank‑line handling.
+        postWriteModifiedContinuingListCount.reset();
+
+        if (!wroteAnythingSignificant) {
+            // Javadoc consists solely of tags. This is frowned upon in general but OK for @Overrides.
+        } else if (!continuingFooterTag) {
+            // First footer tag after a body tag.
+            requestBlankLine();
+        } else {
+            // Subsequent footer tag.
+            continuingFooterTag = false;
+            requestNewline();
+        }
+        writeToken(token);
+        continuingFooterTag = true;
+    }
+
+    // Placeholder implementations for referenced methods and classes
+    private void requestBlankLine() {
+        // implementation omitted
+    }
+
+    private void requestNewline() {
+        // implementation omitted
+    }
+
+    private void writeToken(Token token) {
+        // implementation omitted
+    }
+
+    private static class Counter {
+        void reset() {
+            // implementation omitted
+        }
+    }
+
+    private static class Token {
+        // implementation omitted
+    }
+}

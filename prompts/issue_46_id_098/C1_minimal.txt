@@ -1,0 +1,19 @@
+Fix this SonarQube issue: java:S112 — Generic exceptions should never be thrown.
+
+Java code:
+@Override
+    public Attributes clone() {
+        Attributes clone;
+        try {
+            clone = (Attributes) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new RuntimeException(e);
+        }
+        clone.size = size;
+        clone.keys = Arrays.copyOf(keys, size);
+        clone.vals = Arrays.copyOf(vals, size);
+        return clone;
+    }
+
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

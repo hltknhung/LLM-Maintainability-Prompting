@@ -1,0 +1,14 @@
+private static final String CANNOT_LOCATE_FIELD_MSG = "Cannot locate field named %s for %s";
+
+@Override
+protected FieldDescription resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
+    FieldLocator locator = fieldLocator(instrumentedType);
+    FieldLocator.Resolution resolution = name.equals(BEAN_PROPERTY)
+            ? FieldLocator.Resolution.Simple.ofBeanAccessor(locator, instrumentedMethod)
+            : locator.locate(name);
+    if (!resolution.isResolved()) {
+        throw new IllegalStateException(String.format(CANNOT_LOCATE_FIELD_MSG, name, instrumentedType));
+    } else {
+        return resolution.getField();
+    }
+}

@@ -1,0 +1,72 @@
+@Override
+protected void formatDetail(List<ErrorDetail<?>> others, Formatter formatter) {
+    formatter.format("\n%s\n", Messages.bold("Duplicates:"));
+    formatDuplicates(formatter);
+    formatter.format("\n%s\n", Messages.bold("Multibinder declared at:"));
+    List<Object> filteredSource = filterSources(getSources());
+    ErrorFormatter.formatSources(filteredSource, formatter);
+}
+
+/** Formats all duplicate entries. */
+private void formatDuplicates(Formatter formatter) {
+    int duplicateIndex = 1;
+    for (Map.Entry<T, Collection<Element<T>>> entry : elements.asMap().entrySet()) {
+        formatter.format("%-2s: ", duplicateIndex++);
+        if (entry.getValue().size() > 1) {
+            formatDuplicateEntry(entry, formatter);
+        }
+    }
+}
+
+/** Formats a single duplicate entry. */
+private void formatDuplicateEntry(
+        Map.Entry<T, Collection<Element<T>>> entry, Formatter formatter) {
+    Set<String> valuesAsString =
+            entry.getValue().stream()
+                    .map(e -> e.value.toString())
+                    .collect(Collectors.toSet());
+
+    if (valuesAsString.size() == 1) {
+        formatUniformDuplicates(entry.getValue(), valuesAsString.iterator().next(), formatter);
+    } else {
+        formatMixedDuplicates(entry.getValue(), formatter);
+    }
+}
+
+/** Formats duplicates that share the same string representation. */
+private void formatUniformDuplicates(
+        Collection<Element<T>> elements, String commonString, Formatter formatter) {
+    formatter.format("Element: %s\n", Messages.redBold(commonString));
+    formatter.format("    Bound at:\n");
+    int index = 1;
+    for (Element<T> element : elements) {
+        formatter.format("    %-2s: ", index++);
+        formatElement(element, formatter);
+    }
+}
+
+/** Formats duplicates that have different string representations. */
+private void formatMixedDuplicates(Collection<Element<T>> elements, Formatter formatter) {
+    boolean first = true;
+    for (Element<T> element : elements) {
+        if (!first) {
+            formatter.format("    ");
+        }
+        first = false;
+        formatter.format("Element: %s\n", Messages.redBold(element.value.toString()));
+        formatter.format("    Bound at: ");
+        formatElement(element, formatter);
+    }
+}
+
+/** Removes the multibinder key from the source list. */
+private List<Object> filterSources(List<Object> sources) {
+    return sources.stream()
+            .filter(source -> {
+                if (source instanceof Dependency) {
+                    return !((Dependency<?>) source).getKey().equals(setKey);
+                }
+                return true;
+            })
+            .collect(Collectors.toList());
+}

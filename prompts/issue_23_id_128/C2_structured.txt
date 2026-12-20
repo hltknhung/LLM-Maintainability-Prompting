@@ -1,0 +1,73 @@
+Fix this SonarQube issue: java:S1854 — Unused assignments should be removed.
+
+Java code:
+public static int getMajorVersionFromHotSpotTag(Tag tagVmVersion)
+	{
+		int result = 0;
+
+		if (tagVmVersion != null)
+		{
+			Tag tagInfo = tagVmVersion.getFirstNamedChild("info");
+
+			Tag tagRelease = tagVmVersion.getFirstNamedChild("release");
+
+			String releaseText = tagRelease != null ? tagRelease.getTextContent().trim() : null;
+
+			if (tagInfo != null)
+			{
+				String infoText = tagInfo.getTextContent().trim();
+
+				String vmVersion = StringUtil.getSubstringBetween(infoText, "JRE (", ")");
+
+				if (vmVersion.startsWith("1.7.0"))
+				{
+					result = 7;
+				}
+				else if (vmVersion.startsWith("1.8.0"))
+				{
+					result = 8;
+				}
+				else
+				{
+					StringBuilder builder = new StringBuilder();
+
+					boolean seenDigit = false;
+
+					for (int i = 0; i < vmVersion.length(); i++)
+					{
+						char c = vmVersion.charAt(i);
+
+						if (Character.isDigit(c))
+						{
+							seenDigit = true;
+							builder.append(c);
+						}
+						else if (seenDigit)
+						{
+							break;
+						}
+					}
+
+					try
+					{
+						result = Integer.parseInt(builder.toString());
+					}
+					catch (NumberFormatException nfe)
+					{
+						logger.warn("Could not determine JDK version from log: {}", vmVersion);
+					}
+				}
+			}
+		}
+
+		return result;
+	}
+
+
+Additional repair constraints:
+- Preserve observable behavior, evaluation order, and side effects.
+- Make only changes necessary to address the reported issue.
+- Preserve compatibility with surrounding code where possible; do not invent missing callers or files.
+- Avoid new compilation errors, test failures, and maintainability warnings.
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

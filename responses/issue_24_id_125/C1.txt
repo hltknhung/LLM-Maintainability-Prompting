@@ -1,0 +1,20 @@
+private static BytecodeSection getNextSection(BytecodeSection currentSection, final String line) {
+    BytecodeSection nextSection = null;
+
+    if (line != null) {
+        String trimmed = line.trim();
+
+        if (line.isEmpty() || (currentSection != BytecodeSection.CODE && "}".equals(trimmed))) {
+            nextSection = BytecodeSection.NONE;
+        }
+
+        for (Map.Entry<String, BytecodeSection> entry : sectionLabelMap.entrySet()) {
+            if (trimmed.startsWith(entry.getKey())) {
+                nextSection = entry.getValue();
+                break;
+            }
+        }
+    }
+
+    return nextSection;
+}

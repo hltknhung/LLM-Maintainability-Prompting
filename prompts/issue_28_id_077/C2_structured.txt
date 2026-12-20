@@ -1,0 +1,24 @@
+Fix this SonarQube issue: java:S1135 — Track uses of TODO tags.
+
+Java code:
+public static Method[] getDeclaredMethods(Class<?> type) {
+    return Arrays.stream(type.getDeclaredMethods())
+        .sorted(
+            Comparator.comparing(Method::getName)
+                .thenComparing(Method::getReturnType, Comparator.comparing(Class::getName))
+                .thenComparing(
+                    method -> Arrays.asList(method.getParameterTypes()),
+                    // TODO: use Comparators.lexicographical when it's not @Beta.
+                    Ordering.<Class<?>>from(Comparator.comparing(Class::getName))
+                        .lexicographical()))
+        .toArray(Method[]::new);
+  }
+
+
+Additional repair constraints:
+- Preserve observable behavior, evaluation order, and side effects.
+- Make only changes necessary to address the reported issue.
+- Preserve compatibility with surrounding code where possible; do not invent missing callers or files.
+- Avoid new compilation errors, test failures, and maintainability warnings.
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

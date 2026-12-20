@@ -1,0 +1,79 @@
+@Override
+public void run() {
+    checkRunningStat();
+    initComponent();
+    logger.info("Spider {} started!", getUUID());
+
+    while (!Thread.currentThread().isInterrupted() && stat.get() == STAT_RUNNING) {
+        Request poll = scheduler.poll(this);
+        if (poll == null) {
+            if (handleNoPoll()) {
+                break;
+            } else {
+                continue;
+            }
+        }
+        executeRequest(poll);
+    }
+
+    stat.set(STAT_STOPPED);
+    if (destroyWhenExit) {
+        close();
+    }
+    logger.info("Spider {} closed! {} pages downloaded.", getUUID(), pageCount.get());
+}
+
+/**
+ * Handles the situation where {@link #scheduler#poll(Object)} returns {@code null}.
+ *
+ * @return {@code true} if the main loop should terminate, {@code false} otherwise.
+ */
+private boolean handleNoPoll() {
+    // No alive worker threads – try once more
+    if (threadPool.getThreadAlive() == 0) {
+        Request retry = scheduler.poll(this);
+        if (retry == null) {
+            if (exitWhenComplete) {
+                return true; // terminate loop
+            }
+            // wait a bit before the next iteration
+            try {
+                Thread.sleep(emptySleepTime);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return true; // terminate loop
+            }
+            return false; // continue looping
+        } else {
+            // a request became available on the retry, process it immediately
+            executeRequest(retry);
+            return false;
+        }
+    }
+
+    // There are still worker threads – wait for a new URL to be added
+    if (waitNewUrl()) {
+        return true; // interrupted while waiting
+    }
+    return false;
+}
+
+/**
+ * Submits the given {@link Request} to the thread pool for processing.
+ *
+ * @param request the request to process
+ */
+private void executeRequest(Request request) {
+    threadPool.execute(() -> {
+        try {
+            processRequest(request);
+            onSuccess(request);
+        } catch (Exception e) {
+            onError(request, e);
+            logger.error("process request " + request + " error", e);
+        } finally {
+            pageCount.incrementAndGet();
+            signalNewUrl();
+        }
+    });
+}

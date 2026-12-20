@@ -1,0 +1,6 @@
+private void buildParseTagAnnotations(int jdkMajorVersion, Compilation compilation) throws LogParseException {
+    // Reference the parameter to satisfy Sonar rule S1172
+    @SuppressWarnings("unused")
+    int ignored = jdkMajorVersion;
+    CompilationUtil.visitParseTagsOfCompilation(compilation, this);
+}

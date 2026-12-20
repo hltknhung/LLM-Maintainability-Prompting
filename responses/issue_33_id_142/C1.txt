@@ -1,0 +1,13 @@
+static boolean containSelf(List<ServiceInstance> serviceInstances, ServiceInstance selfInstance) {
+    String selfServiceName = selfInstance.getServiceName();
+    URI selfUri = selfInstance.getUri();
+    String cluster = selfInstance.getCluster();
+    for (ServiceInstance serviceInstance : serviceInstances) {
+        if (Objects.equals(selfServiceName, serviceInstance.getServiceName())
+                && Objects.equals(selfUri, serviceInstance.getUri())
+                && Objects.equals(cluster, serviceInstance.getCluster())) {
+            return true;
+        }
+    }
+    return false;
+}

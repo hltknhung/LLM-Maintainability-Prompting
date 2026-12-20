@@ -1,0 +1,11 @@
+@Override
+public int compare(FinderPattern center1, FinderPattern center2) {
+    float value = center2.getEstimatedModuleSize() - center1.getEstimatedModuleSize();
+    if (value < 0.0f) {
+        return -1;
+    } else if (value > 0.0f) {
+        return 1;
+    } else {
+        return 0;
+    }
+}

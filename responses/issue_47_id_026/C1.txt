@@ -1,0 +1,32 @@
+private int getSize(Version version) {
+    int size = 4 + mode.getCharacterCountBits(version);
+    switch (mode) {
+        case KANJI:
+            size += 13 * characterLength;
+            break;
+        case ALPHANUMERIC:
+            size += (characterLength / 2) * 11;
+            size += (characterLength % 2) == 1 ? 6 : 0;
+            break;
+        case NUMERIC:
+            size += (characterLength / 3) * 10;
+            int rest = characterLength % 3;
+            int extra;
+            if (rest == 1) {
+                extra = 4;
+            } else if (rest == 2) {
+                extra = 7;
+            } else {
+                extra = 0;
+            }
+            size += extra;
+            break;
+        case BYTE:
+            size += 8 * getCharacterCountIndicator();
+            break;
+        case ECI:
+            size += 8; // the ECI assignment numbers for ISO-8859-x, UTF-8 and UTF-16 are all 8 bit long
+            break;
+    }
+    return size;
+}

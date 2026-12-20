@@ -1,0 +1,27 @@
+Fix this SonarQube issue: java:S1192 — String literals should not be duplicated.
+
+Java code:
+private void doInsertElement(Element el, @Nullable Token token) {
+        if (el.tag().isFormListed() && formElement != null)
+            formElement.addElement(el); // connect form controls to their form element
+
+        // in HTML, the xmlns attribute if set must match what the parser set the tag's namespace to
+        if (el.hasAttr("xmlns") && !el.attr("xmlns").equals(el.tag().namespace()))
+            error("Invalid xmlns attribute [%s] on tag [%s]", el.attr("xmlns"), el.tagName());
+
+        if (isFosterInserts() && StringUtil.inSorted(currentElement().normalName(), InTableFoster))
+            insertInFosterParent(el);
+        else
+            currentElement().appendChild(el);
+
+        push(el);
+    }
+
+
+Additional repair constraints:
+- Preserve observable behavior, evaluation order, and side effects.
+- Make only changes necessary to address the reported issue.
+- Preserve compatibility with surrounding code where possible; do not invent missing callers or files.
+- Avoid new compilation errors, test failures, and maintainability warnings.
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

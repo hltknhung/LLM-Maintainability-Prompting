@@ -1,0 +1,31 @@
+Fix this SonarQube issue: java:S1871 — Two branches in a conditional structure should not have exactly the same implementation.
+
+Java code:
+@Override
+	public Compilation getCompilationByAddress(AssemblyMethod asmMethod)
+	{
+		Compilation result = null;
+
+		String entryAddress = asmMethod.getEntryAddress();
+
+		String nativeAddress = asmMethod.getNativeAddress();
+
+		for (Compilation compilation : compilations)
+		{
+			if (entryAddress != null && entryAddress.equals(compilation.getEntryAddress()))
+			{
+				result = compilation;
+				break;
+			}
+			else if (nativeAddress != null && nativeAddress.equals(compilation.getNativeAddress()))
+			{
+				result = compilation;
+				break;
+			}
+		}
+
+		return result;
+	}
+
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

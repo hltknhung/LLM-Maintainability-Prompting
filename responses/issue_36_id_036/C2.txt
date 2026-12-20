@@ -1,0 +1,18 @@
+private static final String ATTR_XMLNS = "xmlns";
+private static final String MSG_INVALID_XMLNS = "Invalid xmlns attribute [%s] on tag [%s]";
+
+private void doInsertElement(Element el, @Nullable Token token) {
+    if (el.tag().isFormListed() && formElement != null)
+        formElement.addElement(el); // connect form controls to their form element
+
+    // in HTML, the xmlns attribute if set must match what the parser set the tag's namespace to
+    if (el.hasAttr(ATTR_XMLNS) && !el.attr(ATTR_XMLNS).equals(el.tag().namespace()))
+        error(MSG_INVALID_XMLNS, el.attr(ATTR_XMLNS), el.tagName());
+
+    if (isFosterInserts() && StringUtil.inSorted(currentElement().normalName(), InTableFoster))
+        insertInFosterParent(el);
+    else
+        currentElement().appendChild(el);
+
+    push(el);
+}

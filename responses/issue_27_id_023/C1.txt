@@ -1,0 +1,63 @@
+/**
+ * Calculates the distance of a black‑white‑black run between two points using a
+ * mild variant of Bresenham's line algorithm.
+ *
+ * @param fromX the x‑coordinate of the start point
+ * @param fromY the y‑coordinate of the start point
+ * @param toX   the x‑coordinate of the end point
+ * @param toY   the y‑coordinate of the end point
+ * @return the distance of the run, or {@link Float#NaN} if a black‑white‑black
+ *         pattern cannot be found
+ */
+private float sizeOfBlackWhiteBlackRun(int fromX, int fromY, int toX, int toY) {
+    // Determine if the line is steep
+    boolean steep = Math.abs(toY - fromY) > Math.abs(toX - fromX);
+    if (steep) {
+        int temp = fromX;
+        fromX = fromY;
+        fromY = temp;
+        temp = toX;
+        toX = toY;
+        toY = temp;
+    }
+
+    int dx = Math.abs(toX - fromX);
+    int dy = Math.abs(toY - fromY);
+    int error = -dx / 2;
+    int xstep = fromX < toX ? 1 : -1;
+    int ystep = fromY < toY ? 1 : -1;
+
+    // State machine: 0 = scanning black, 1 = scanning white, 2 = scanning black again
+    int state = 0;
+    int xLimit = toX + xstep;
+
+    for (int x = fromX, y = fromY; x != xLimit; x += xstep) {
+        int realX = steep ? y : x;
+        int realY = steep ? x : y;
+
+        // If the pixel matches the expected color for the current state, advance state
+        if ((state == 1) == image.get(realX, realY)) {
+            if (state == 2) {
+                return MathUtils.distance(x, y, fromX, fromY);
+            }
+            state++;
+        }
+
+        error += dy;
+        if (error > 0) {
+            if (y == toY) {
+                break;
+            }
+            y += ystep;
+            error -= dx;
+        }
+    }
+
+    // If the pattern ends at the image border, approximate using the next pixel outside
+    if (state == 2) {
+        return MathUtils.distance(toX + xstep, toY, fromX, fromY);
+    }
+
+    // No valid black‑white‑black pattern found
+    return Float.NaN;
+}

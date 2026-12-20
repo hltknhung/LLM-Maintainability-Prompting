@@ -1,0 +1,76 @@
+private Object processSingle(Page page, String html, boolean isRaw) {
+    Object o = null;
+    try {
+        o = clazz.newInstance();
+        for (FieldExtractor fieldExtractor : fieldExtractors) {
+            if (fieldExtractor.isMulti()) {
+                List<String> value = extractMultiValue(fieldExtractor, page, html, isRaw);
+                if ((value == null || value.isEmpty()) && fieldExtractor.isNotNull()) {
+                    return null;
+                }
+                if (fieldExtractor.getObjectFormatter() != null) {
+                    List<Object> converted = convert(value, fieldExtractor.getObjectFormatter());
+                    setField(o, fieldExtractor, converted);
+                } else {
+                    setField(o, fieldExtractor, value);
+                }
+            } else {
+                String value = extractSingleValue(fieldExtractor, page, html, isRaw);
+                if (value == null && fieldExtractor.isNotNull()) {
+                    return null;
+                }
+                if (fieldExtractor.getObjectFormatter() != null) {
+                    Object converted = convert(value, fieldExtractor.getObjectFormatter());
+                    if (converted == null && fieldExtractor.isNotNull()) {
+                        return null;
+                    }
+                    setField(o, fieldExtractor, converted);
+                } else {
+                    setField(o, fieldExtractor, value);
+                }
+            }
+        }
+        if (AfterExtractor.class.isAssignableFrom(clazz)) {
+            ((AfterExtractor) o).afterProcess(page);
+        }
+    } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
+        logger.error("extract fail", e);
+    }
+    return o;
+}
+
+private List<String> extractMultiValue(FieldExtractor fieldExtractor, Page page, String html, boolean isRaw) {
+    switch (fieldExtractor.getSource()) {
+        case RawHtml:
+            return page.getHtml().selectDocumentForList(fieldExtractor.getSelector());
+        case Html:
+            if (isRaw) {
+                return page.getHtml().selectDocumentForList(fieldExtractor.getSelector());
+            }
+            return fieldExtractor.getSelector().selectList(html);
+        case Url:
+            return fieldExtractor.getSelector().selectList(page.getUrl().toString());
+        case RawText:
+            return fieldExtractor.getSelector().selectList(page.getRawText());
+        default:
+            return fieldExtractor.getSelector().selectList(html);
+    }
+}
+
+private String extractSingleValue(FieldExtractor fieldExtractor, Page page, String html, boolean isRaw) {
+    switch (fieldExtractor.getSource()) {
+        case RawHtml:
+            return page.getHtml().selectDocument(fieldExtractor.getSelector());
+        case Html:
+            if (isRaw) {
+                return page.getHtml().selectDocument(fieldExtractor.getSelector());
+            }
+            return fieldExtractor.getSelector().select(html);
+        case Url:
+            return fieldExtractor.getSelector().select(page.getUrl().toString());
+        case RawText:
+            return fieldExtractor.getSelector().select(page.getRawText());
+        default:
+            return fieldExtractor.getSelector().select(html);
+    }
+}

@@ -1,0 +1,16 @@
+Fix this SonarQube issue: java:S1172 — Unused method parameters should be removed.
+
+Java code:
+private void buildParseTagAnnotations(int jdkMajorVersion, Compilation compilation) throws LogParseException
+	{
+		CompilationUtil.visitParseTagsOfCompilation(compilation, this);
+	}
+
+
+Additional repair constraints:
+- Preserve observable behavior, evaluation order, and side effects.
+- Make only changes necessary to address the reported issue.
+- Preserve compatibility with surrounding code where possible; do not invent missing callers or files.
+- Avoid new compilation errors, test failures, and maintainability warnings.
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

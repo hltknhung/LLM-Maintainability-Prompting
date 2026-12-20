@@ -1,0 +1,35 @@
+Fix this SonarQube issue: java:S3358 — Ternary operators should not be nested.
+
+Java code:
+private int getSize(Version version) {
+        int size = 4 + mode.getCharacterCountBits(version);
+        switch (mode) {
+          case KANJI:
+            size += 13 * characterLength;
+            break;
+          case ALPHANUMERIC:
+            size += (characterLength / 2) * 11;
+            size += (characterLength % 2) == 1 ? 6 : 0;
+            break;
+          case NUMERIC:
+            size += (characterLength / 3) * 10;
+            int rest = characterLength % 3;
+            size += rest == 1 ? 4 : rest == 2 ? 7 : 0;
+            break;
+          case BYTE:
+            size += 8 * getCharacterCountIndicator();
+            break;
+          case ECI:
+            size += 8; // the ECI assignment numbers for ISO-8859-x, UTF-8 and UTF-16 are all 8 bit long
+        }
+        return size;
+      }
+
+
+Additional repair constraints:
+- Preserve observable behavior, evaluation order, and side effects.
+- Make only changes necessary to address the reported issue.
+- Preserve compatibility with surrounding code where possible; do not invent missing callers or files.
+- Avoid new compilation errors, test failures, and maintainability warnings.
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

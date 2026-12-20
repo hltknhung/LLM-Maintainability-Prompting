@@ -1,0 +1,17 @@
+Fix this SonarQube issue: java:S3358 — Ternary operators should not be nested.
+
+Java code:
+@Override
+    public int compare(FinderPattern center1, FinderPattern center2) {
+      float value = center2.getEstimatedModuleSize() - center1.getEstimatedModuleSize();
+      return value < 0.0 ? -1 : value > 0.0 ? 1 : 0;
+    }
+
+
+Additional repair constraints:
+- Preserve observable behavior, evaluation order, and side effects.
+- Make only changes necessary to address the reported issue.
+- Preserve compatibility with surrounding code where possible; do not invent missing callers or files.
+- Avoid new compilation errors, test failures, and maintainability warnings.
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

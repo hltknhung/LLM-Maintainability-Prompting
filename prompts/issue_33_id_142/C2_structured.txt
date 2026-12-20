@@ -1,0 +1,27 @@
+Fix this SonarQube issue: java:S1066 — Mergeable "if" statements should be combined.
+
+Java code:
+static boolean containSelf(List<ServiceInstance> serviceInstances, ServiceInstance selfInstance) {
+    final String selfServiceName = selfInstance.getServiceName();
+    final URI selfUri = selfInstance.getUri();
+    final String cluster = selfInstance.getCluster();
+    for (ServiceInstance serviceInstance : serviceInstances) {
+      if (Objects.equals(selfServiceName, serviceInstance.getServiceName())) {
+        if (Objects.equals(selfUri, serviceInstance.getUri())) {
+          if (Objects.equals(cluster, serviceInstance.getCluster())) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+
+Additional repair constraints:
+- Preserve observable behavior, evaluation order, and side effects.
+- Make only changes necessary to address the reported issue.
+- Preserve compatibility with surrounding code where possible; do not invent missing callers or files.
+- Avoid new compilation errors, test failures, and maintainability warnings.
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

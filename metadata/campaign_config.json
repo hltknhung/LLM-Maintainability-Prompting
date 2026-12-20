@@ -1,0 +1,15 @@
+{
+  "campaign": "GROQ_MAIN_50_V1",
+  "provider": "Groq",
+  "model_requested": "openai/gpt-oss-120b",
+  "base_url": "https://api.groq.com/openai/v1",
+  "generation_settings": {
+    "temperature": 0.0,
+    "max_completion_tokens": 8192,
+    "reasoning_effort": "medium",
+    "n": 1
+  },
+  "source_manifest_sha256": "32fb5538eb279f35cd974c2f31efaa4a7577cf27d5f751577dae477f06537094",
+  "prompt_isolation": "one user message per independent API request; no history or tools",
+  "validation_status": "NOT_TESTED"
+}

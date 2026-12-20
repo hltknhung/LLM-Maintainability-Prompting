@@ -1,0 +1,6 @@
+import com.google.common.collect.ImmutableMap;
+import java.util.Map;
+
+public ImmutableMap<String, ?> defaultValues() {
+    return ImmutableMap.of();
+}

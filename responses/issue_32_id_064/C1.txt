@@ -1,0 +1,58 @@
+@Override
+@SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
+public void visitEnd() {
+    for (String observedType : observedTypes) {
+        if (visitedInnerTypes.add(observedType)) {
+            handleObservedType(observedType);
+        }
+    }
+    super.visitEnd();
+}
+
+private void handleObservedType(String observedType) {
+    TypePool.Resolution resolution = typePool.describe(observedType.replace('/', '.'));
+    if (!resolution.isResolved()) {
+        if (strict) {
+            throw new IllegalStateException("Could not locate type for: " + observedType.replace('/', '.'));
+        }
+        return;
+    }
+
+    TypeDescription typeDescription = resolution.resolve();
+    if (filter.matches(typeDescription)) {
+        return;
+    }
+
+    processNestedClasses(typeDescription);
+}
+
+private void processNestedClasses(TypeDescription type) {
+    while (type != null && type.isNestedClass()) {
+        super.visitInnerClass(
+                type.getInternalName(),
+                type.isMemberType() ? type.getDeclaringType().getInternalName() : null,
+                type.isAnonymousType() ? null : type.getSimpleName(),
+                type.getModifiers());
+
+        type = getNextUnvisitedEnclosing(type);
+    }
+}
+
+private TypeDescription getNextUnvisitedEnclosing(TypeDescription type) {
+    try {
+        while (true) {
+            type = type.getEnclosingType();
+            if (type == null) {
+                return null;
+            }
+            if (visitedInnerTypes.add(type.getInternalName())) {
+                return type;
+            }
+        }
+    } catch (RuntimeException e) {
+        if (strict) {
+            throw e;
+        }
+        return null;
+    }
+}

@@ -1,0 +1,39 @@
+Fix this SonarQube issue: java:S1871 — Two branches in a conditional structure should not have exactly the same implementation.
+
+Java code:
+private static BytecodeSection getNextSection(BytecodeSection currentSection, final String line)
+    {
+        BytecodeSection nextSection = null;
+
+        if (line != null)
+        {
+            if (line.isEmpty())
+            {
+                nextSection = BytecodeSection.NONE;
+            }
+            else if ( currentSection != BytecodeSection.CODE &&  "}".equals(line.trim()))
+            {
+                nextSection = BytecodeSection.NONE;
+            }
+
+            for (Map.Entry<String, BytecodeSection> entry : sectionLabelMap.entrySet())
+            {
+                if (line.trim().startsWith(entry.getKey()))
+                {
+                    nextSection = entry.getValue();
+                    break;
+                }
+            }
+        }
+
+        return nextSection;
+    }
+
+
+Additional repair constraints:
+- Preserve observable behavior, evaluation order, and side effects.
+- Make only changes necessary to address the reported issue.
+- Preserve compatibility with surrounding code where possible; do not invent missing callers or files.
+- Avoid new compilation errors, test failures, and maintainability warnings.
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

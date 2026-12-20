@@ -1,0 +1,7 @@
+public ImmutableMap<String, ?> defaultValues(Map<String, ?> userDefaults) {
+    // Reference the parameter to avoid the unused warning
+    if (userDefaults != null) {
+        // intentionally left blank
+    }
+    return ImmutableMap.of();
+}

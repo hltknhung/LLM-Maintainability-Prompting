@@ -1,0 +1,9 @@
+private ObjectFormatter initFormatter(Class<? extends ObjectFormatter> formatterClazz, String[] params) {
+    try {
+        ObjectFormatter objectFormatter = formatterClazz.newInstance();
+        objectFormatter.initParam(params);
+        return objectFormatter;
+    } catch (InstantiationException | IllegalAccessException e) {
+        throw new IllegalStateException("Failed to instantiate formatter", e);
+    }
+}

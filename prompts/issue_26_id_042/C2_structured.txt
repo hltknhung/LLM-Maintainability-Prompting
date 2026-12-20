@@ -1,0 +1,31 @@
+Fix this SonarQube issue: java:S1066 — Mergeable if statements should be combined.
+
+Java code:
+public static boolean isJournalForCompile2NativeMember(Tag tag)
+	{
+		boolean result = false;
+
+		if (tag != null)
+		{
+			String tagName = tag.getName();
+
+			if (TAG_NMETHOD.equals(tagName))
+			{
+				if (C2N.equalsIgnoreCase(tag.getAttributes().get(ATTR_COMPILE_KIND)))
+				{
+					result = true;
+				}
+			}
+		}
+
+		return result;
+	}
+
+
+Additional repair constraints:
+- Preserve observable behavior, evaluation order, and side effects.
+- Make only changes necessary to address the reported issue.
+- Preserve compatibility with surrounding code where possible; do not invent missing callers or files.
+- Avoid new compilation errors, test failures, and maintainability warnings.
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

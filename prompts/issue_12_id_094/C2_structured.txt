@@ -1,0 +1,32 @@
+Fix this SonarQube issue: java:S1135 — Track uses of "TODO" tags.
+
+Java code:
+private static int decodeCode(BitArray row, int[] counters, int rowOffset)
+      throws NotFoundException {
+    recordPattern(row, rowOffset, counters);
+    float bestVariance = MAX_AVG_VARIANCE; // worst variance we'll accept
+    int bestMatch = -1;
+    for (int d = 0; d < CODE_PATTERNS.length; d++) {
+      int[] pattern = CODE_PATTERNS[d];
+      float variance = patternMatchVariance(counters, pattern, MAX_INDIVIDUAL_VARIANCE);
+      if (variance < bestVariance) {
+        bestVariance = variance;
+        bestMatch = d;
+      }
+    }
+    // TODO We're overlooking the fact that the STOP pattern has 7 values, not 6.
+    if (bestMatch >= 0) {
+      return bestMatch;
+    } else {
+      throw NotFoundException.getNotFoundInstance();
+    }
+  }
+
+
+Additional repair constraints:
+- Preserve observable behavior, evaluation order, and side effects.
+- Make only changes necessary to address the reported issue.
+- Preserve compatibility with surrounding code where possible; do not invent missing callers or files.
+- Avoid new compilation errors, test failures, and maintainability warnings.
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.

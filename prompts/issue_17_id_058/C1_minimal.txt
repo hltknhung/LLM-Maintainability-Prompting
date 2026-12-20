@@ -1,0 +1,18 @@
+Fix this SonarQube issue: java:S1192 — String literals should not be duplicated.
+
+Java code:
+@Override
+                protected FieldDescription resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
+                    FieldLocator locator = fieldLocator(instrumentedType);
+                    FieldLocator.Resolution resolution = name.equals(BEAN_PROPERTY)
+                            ? FieldLocator.Resolution.Simple.ofBeanAccessor(locator, instrumentedMethod)
+                            : locator.locate(name);
+                    if (!resolution.isResolved()) {
+                        throw new IllegalStateException("Cannot locate field named " + name + " for " + instrumentedType);
+                    } else {
+                        return resolution.getField();
+                    }
+                }
+
+
+Return only the complete revised Java code for the provided snippet, including any necessary declarations. Do not include Markdown code fences or an explanation.
