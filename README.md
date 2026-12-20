@@ -44,10 +44,6 @@ python scripts/verify_artifact.py
 
 The script checks the SHA-256 hashes of all 100 prompt and response files against `metadata/generation_results.csv`. This check verifies file integrity only; it does not reproduce the model generation or establish repair correctness.
 
-## Technical validation script limitation
-
-`scripts/sonar_batch_v3.py` is included as a record of the SonarQube batch-validation procedure. The supplied source archive did not include its imported `validate_repairs.py` dependency. Therefore, this script is **not standalone and cannot be executed from this repository as packaged**. The full generation driver and some supporting validation modules were also not present in the supplied archive. The repository consequently preserves the available experimental materials but does not claim that the complete experiment can be rerun end-to-end from this package.
-
 ## Source data and redistribution
 
 The original Java snippets were obtained from the replication materials associated with Nunes et al. Before making this repository public, verify that the upstream dataset licence and terms permit redistribution of the snippets. If redistribution is not permitted, remove `data/original_code/` and provide a link and instructions for obtaining the source snippets from the original dataset. The original GitHub repositories are not included in this repository.
