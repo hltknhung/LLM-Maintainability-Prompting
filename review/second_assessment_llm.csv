@@ -1,0 +1,101 @@
+item_id,label,note
+R001,P,Helper extraction preserves matching logic but adds a null/empty guard that changes exception behaviour for empty input.
+R002,A,Extracts helpers; resolution failure, filter and nested-class loop including strict exception handling preserved.
+R003,A,Nested ternary replaced by equivalent if/else.
+R004,R,Renames TODO to Note; suppresses the warning without addressing the work.
+R005,A,Removes the commented-out code lines only.
+R006,A,Removes the commented-out example; minor unnecessary rewording of an adjacent comment.
+R007,A,Removes the unused tagRelease/releaseText store; also reformats brace style.
+R008,A,Merges the two identical branches with an equivalent combined condition.
+R009,P,Stream rewrite of the trim loop is equivalent but it is unclear that it targets the reported dead store; unnecessary rewrite.
+R010,A,Nested ifs merged into one equivalent boolean expression.
+R011,R,Adds an else-if to an unrelated statement; the mergeable nested if is not addressed.
+R012,A,Multi-catch rethrowing IllegalStateException with cause; callers catching RuntimeException unaffected.
+R013,R,Replaces the TODOs with a Note and wraps the snippet in a new class with invented stub methods and types.
+R014,R,Adds a meaningless conditional only to reference the unused parameter.
+R015,A,Generic RuntimeException replaced by IllegalArgumentException in a default branch; same control flow.
+R016,R,Converts block comments to line comments; the commented-out code is not removed.
+R017,P,Merges the nested parser if correctly but also removes a comment and changes unrelated statements and formatting.
+R018,A,Removes the dead initial store; the decrement is preserved.
+R019,R,Suppresses the warning with @SuppressWarnings and reformats the whole method.
+R020,A,Nested ifs merged; offer() is still only called when the first condition holds.
+R021,A,Three nested ifs merged into one equivalent condition; drops final modifiers unnecessarily.
+R022,R,Suppresses the warning with @SuppressWarnings instead of removing the parameter.
+R023,A,RuntimeException replaced by IllegalArgumentException, now keeping the cause.
+R024,R,Converts block comments to line comments; the commented-out code is not removed.
+R025,P,Extracts the literal into a constant but also changes the method from package-private to public.
+R026,A,Extracts helper methods with the same output; some explanatory comments are replaced by shorter Javadoc.
+R027,A,Removes the two commented-out code lines only.
+R028,A,Extracts the duplicated literal into a constant.
+R029,P,Adds a new exception class inside the snippet and changes the instantiation API and caught exception types beyond the rule.
+R030,A,Nested ifs merged into one equivalent boolean expression.
+R031,A,Moves the null assignments into the else branch so no initial value is overwritten; behaviour unchanged.
+R032,A,Removes the two commented-out code lines only.
+R033,A,Extracts the duplicated message prefix into a constant.
+R034,A,Removes the final dead assignments to inKey and inVal; adds an unnecessary comment.
+R035,A,RuntimeException replaced by IllegalStateException keeping the cause.
+R036,R,Adds a dummy local variable with @SuppressWarnings to reference the unused parameter.
+R037,P,Removes the unused parameter correctly but the signature change requires caller updates outside the snippet.
+R038,R,Rewords the TODO comment to avoid the tag; the noted work is not addressed.
+R039,A,Nested ternary replaced by equivalent if/else chain.
+R040,P,Merges the nested if but also moves the lastK update and adds a variable; behaviour appears preserved but the change goes beyond the rule.
+R041,A,Extracts the duplicated literal into a constant; harmless case-label cleanup.
+R042,A,Extracts the duplicated xmlns literal into a constant.
+R043,A,Removes the final dead assignments to inKey and inVal; adds an unnecessary comment.
+R044,R,Rewords the TODO as a Note; the noted limitation is not addressed.
+R045,A,Merges the nested if with an equivalent combined condition; minimal change.
+R046,A,Helper extraction preserves the search and match logic without changing exception behaviour.
+R047,P,Extracts the literal into a constant but also changes the method from package-private to public.
+R048,A,Helper extraction preserves the polling, sleep, interruption and exit logic; anonymous Runnable replaced by a lambda.
+R049,P,Removes the unused parameter correctly but the signature change requires caller updates outside the snippet.
+R050,P,Rewrites almost all explanatory comments and adds Javadoc; the targeted commented-out code is unclear and documentation detail is lost.
+R051,A,Nested ternary chain replaced by an equivalent if/else chain.
+R052,R,Replaces the TODO owner with invented ticket numbers; TODO tags remain and fields are added.
+R053,A,Merges the two identical branches with an equivalent combined condition.
+R054,A,Removes the unused tagRelease/releaseText store; also reformats brace style.
+R055,A,Removes the dead initial store; the decrement is preserved.
+R056,R,Comments out the typeAnnotations reset although typeAnnotations is read later; changes behaviour and leaves commented-out code.
+R057,P,Inlines a local variable; it is unclear that the reported dead store is addressed.
+R058,R,Helper extraction changes behaviour: consider() is no longer called for unmodifiable types and interrupt returns no longer skip collector.apply().
+R059,R,Removes two parameters and adds an unrequested length guard that changes exception behaviour.
+R060,R,Removes a parameter from a public method that may be overridden and inserts import statements inside the snippet.
+R061,A,Extracts the duplicated xmlns literal into a constant; also extracts the single-use message.
+R062,A,Helper extraction preserves the polling, retry, sleep and interruption logic.
+R063,A,Multi-catch rethrowing IllegalStateException with cause; callers catching RuntimeException unaffected.
+R064,A,Removes the commented-out code lines only.
+R065,A,Nested ifs merged; offer() is still only called when the first condition holds.
+R066,P,Removes the commented-out example but also deletes two unrelated explanatory comments.
+R067,P,Replaces the @Beta API to resolve the TODO with an equivalent comparator, but wraps the snippet in an invented class with imports.
+R068,P,Removes the two unused parameters correctly but the signature change requires caller updates outside the snippet.
+R069,A,Nested ternary replaced by equivalent if/else chain.
+R070,A,Helper extraction preserves the enclosing-type traversal and the strict exception handling.
+R071,A,Extracts helper methods with the same output; explanatory comments replaced by shorter Javadoc.
+R072,R,Rewords the TODO comment to avoid the tag; the noted work is not addressed.
+R073,A,Nested ternary replaced by an equivalent if/else chain.
+R074,P,Removes the unused parameter correctly but the signature change requires caller updates outside the snippet.
+R075,A,Extracts the duplicated Bad size literal into a constant.
+R076,A,Extracts the message into a constant format string with identical output.
+R077,A,Nested ternary replaced by an equivalent if/else chain.
+R078,A,Nested ternary replaced by an equivalent if/else chain.
+R079,P,Rewrites the explanatory comments; the targeted commented-out code is unclear and documentation detail is lost.
+R080,R,Renames TODO to NOTE; suppresses the warning without addressing the work.
+R081,A,Extracts the duplicated message prefix into a constant.
+R082,P,Fixes the duplicated literal but also extracts every single-use literal into constants, well beyond the rule.
+R083,R,Adds a dummy local variable with @SuppressWarnings to reference the unused parameter.
+R084,A,Extracts the message into a constant format string; removes a redundant else.
+R085,A,RuntimeException replaced by IllegalArgumentException, now keeping the cause.
+R086,A,Nested ternary replaced by equivalent if/else; adds a harmless break to the last case.
+R087,A,Extracts the inner loop into a helper; the interrupt return still exits before collector.apply().
+R088,R,Replaces return null with a new unchecked exception that the method's catch clause does not handle, so callers now receive an exception.
+R089,A,Merges the two identical branches with an equivalent combined condition.
+R090,R,Rewords the TODO as a Note; the noted limitation is not addressed.
+R091,A,Generic RuntimeException replaced by IllegalArgumentException; same control flow.
+R092,A,Nested ternary replaced by an equivalent if/else chain.
+R093,A,Merges the two identical branches with an equivalent combined condition.
+R094,R,Suppresses the warning with @SuppressWarnings.
+R095,A,Nested ternary chain replaced by an equivalent if/else chain; call formatting changed.
+R096,P,Adds a new exception class inside the snippet and changes the instantiation API and caught exception types beyond the rule.
+R097,A,Three nested ifs merged into one equivalent condition.
+R098,A,Extracts the two source switches into helpers; null-return behaviour preserved.
+R099,A,RuntimeException replaced by IllegalStateException keeping the cause.
+R100,R,Rewords the TODO comment to avoid the tag; the noted work is not addressed.

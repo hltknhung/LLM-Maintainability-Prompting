@@ -16,9 +16,17 @@ LLM-Maintainability-Prompting/
 │   ├── generation_results.csv
 │   ├── campaign_config.json
 │   └── attempts.jsonl
-└── scripts/
-    ├── verify_artifact.py
-    └── sonar_batch_v3.py
+├── scripts/
+│   ├── verify_artifact.py
+│   └── sonar_batch_v3.py
+└── review/                        # blinded re-assessment package and statistics
+    ├── README.md
+    ├── blinded_items/             # 100 shuffled responses, prompt condition hidden
+    ├── blinding_key.csv
+    ├── second_assessment_llm.csv  # labels and justifications of the second assessment
+    ├── second_rater_sheet.csv     # empty sheet for a further independent rater
+    ├── original_labels.csv        # template for per-response labels of the original review
+    └── analyze_labels.py
 ```
 
 ## Experimental materials
@@ -43,6 +51,20 @@ python scripts/verify_artifact.py
 ```
 
 The script checks the SHA-256 hashes of all 100 prompt and response files against `metadata/generation_results.csv`. This check verifies file integrity only; it does not reproduce the model generation or establish repair correctness.
+
+## Inspection-based assessment and statistics
+
+The `review/` folder contains a blinded package for independent re-assessment of all 100 responses, together with the labels and one-line justifications of the blinded second assessment reported in the paper. To reproduce the statistics of that assessment (label counts, paired discordances, exact McNemar test, Newcombe confidence interval, and rule-level counts), run:
+
+```bash
+python review/analyze_labels.py --assessment review/second_assessment_llm.csv
+```
+
+See `review/README.md` for the rubric, the blinding procedure, and the instructions for a further independent rater.
+
+## Technical validation script limitation
+
+`scripts/sonar_batch_v3.py` is included as a record of the SonarQube batch-validation procedure. The supplied source archive did not include its imported `validate_repairs.py` dependency. Therefore, this script is **not standalone and cannot be executed from this repository as packaged**. The full generation driver and some supporting validation modules were also not present in the supplied archive. The repository consequently preserves the available experimental materials but does not claim that the complete experiment can be rerun end-to-end from this package.
 
 ## Source data and redistribution
 
